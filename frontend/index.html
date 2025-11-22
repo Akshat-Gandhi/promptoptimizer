@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Optimizer - Reduce LLM Tokens by 40-70%</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background gradients -->
+    <div class="gradient-bg">
+        <div class="gradient gradient-1"></div>
+        <div class="gradient gradient-2"></div>
+        <div class="gradient gradient-3"></div>
+    </div>
+
+    <!-- Main container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 2L4 8V16C4 23.732 9.641 28 16 30C22.359 28 28 23.732 28 16V8L16 2Z" fill="url(#gradient)"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="4" y1="2" x2="28" y2="30">
+                            <stop offset="0%" stop-color="#8B5CF6"/>
+                            <stop offset="100%" stop-color="#EC4899"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>Prompt Optimizer</h1>
+            </div>
+            <div class="stats-badge">
+                <span class="badge-text">40-70% Token Savings</span>
+            </div>
+        </header>
+
+        <!-- Main content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="card">
+                    <h2 class="section-title">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+                        </svg>
+                        Your Prompt
+                    </h2>
+                    <textarea 
+                        id="promptInput" 
+                        class="prompt-input" 
+                        placeholder="Paste your prompt here... (e.g., 'Please kindly help me create a Python function that adds two numbers. Thank you for your assistance!')"
+                        rows="8"
+                    ></textarea>
+                    <div class="input-footer">
+                        <span id="charCount" class="char-count">0 characters</span>
+                        <button id="clearBtn" class="btn-secondary">Clear</button>
+                    </div>
+                </div>
+
+                <!-- Settings -->
+                <div class="settings-grid">
+                    <!-- Mode Selection -->
+                    <div class="card">
+                        <h3 class="card-title">Optimization Mode</h3>
+                        <div class="mode-selector">
+                            <label class="mode-option">
+                                <input type="radio" name="mode" value="fast" checked>
+                                <div class="mode-card">
+                                    <div class="mode-icon">⚡</div>
+                                    <div class="mode-name">Fast</div>
+                                    <div class="mode-desc">Structural only</div>
+                                    <div class="mode-savings">20-40%</div>
+                                </div>
+                            </label>
+                            <label class="mode-option">
+                                <input type="radio" name="mode" value="balanced">
+                                <div class="mode-card">
+                                    <div class="mode-icon">⚖️</div>
+                                    <div class="mode-name">Balanced</div>
+                                    <div class="mode-desc">Recommended</div>
+                                    <div class="mode-savings">40-60%</div>
+                                </div>
+                            </label>
+                            <label class="mode-option">
+                                <input type="radio" name="mode" value="vendor_opt">
+                                <div class="mode-card">
+                                    <div class="mode-icon">🎯</div>
+                                    <div class="mode-name">Vendor</div>
+                                    <div class="mode-desc">LLM-specific</div>
+                                    <div class="mode-savings">30-50%</div>
+                                </div>
+                            </label>
+                            <label class="mode-option">
+                                <input type="radio" name="mode" value="deep">
+                                <div class="mode-card">
+                                    <div class="mode-icon">🔬</div>
+                                    <div class="mode-name">Deep</div>
+                                    <div class="mode-desc">Maximum</div>
+                                    <div class="mode-savings">50-70%</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Vendor Selection -->
+                    <div class="card" id="vendorCard">
+                        <h3 class="card-title">Target Vendor (Optional)</h3>
+                        <select id="vendorSelect" class="select-input">
+                            <option value="">Generic (No specific vendor)</option>
+                            <option value="openai">OpenAI (GPT-3.5, GPT-4)</option>
+                            <option value="anthropic">Anthropic (Claude)</option>
+                            <option value="gemini">Google Gemini</option>
+                            <option value="bedrock">AWS Bedrock</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Optimize Button -->
+                <button id="optimizeBtn" class="btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
+                    </svg>
+                    Optimize Prompt
+                </button>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <!-- Metrics Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">📊</div>
+                        <div class="metric-label">Tokens Before</div>
+                        <div class="metric-value" id="tokensBefore">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">✨</div>
+                        <div class="metric-label">Tokens After</div>
+                        <div class="metric-value" id="tokensAfter">-</div>
+                    </div>
+                    <div class="metric-card highlight">
+                        <div class="metric-icon">💰</div>
+                        <div class="metric-label">Savings</div>
+                        <div class="metric-value" id="savingsPct">-</div>
+                    </div>
+                </div>
+
+                <!-- Optimized Output -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="section-title">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                            </svg>
+                            Optimized Prompt
+                        </h2>
+                        <button id="copyBtn" class="btn-icon" title="Copy to clipboard">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M4 2a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2V2z"/>
+                                <path d="M2 6a2 2 0 00-2 2v6a2 2 0 002 2h6a2 2 0 002-2V8a2 2 0 00-2-2H2z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="optimized-output" id="optimizedOutput"></div>
+                    
+                    <!-- Steps Applied -->
+                    <div class="steps-container" id="stepsContainer">
+                        <div class="steps-label">Optimization Steps:</div>
+                        <div class="steps-list" id="stepsList"></div>
+                    </div>
+
+                    <!-- Warnings -->
+                    <div class="warnings-container" id="warningsContainer" style="display: none;">
+                        <div class="warning-icon">⚠️</div>
+                        <div class="warnings-list" id="warningsList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+                <div class="loading-spinner"></div>
+                <div class="loading-text">Optimizing your prompt...</div>
+            </div>
+
+            <!-- Error State -->
+            <div class="error-message" id="errorMessage" style="display: none;">
+                <div class="error-icon">❌</div>
+                <div class="error-text" id="errorText"></div>
+                <button id="dismissError" class="btn-secondary">Dismiss</button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with ❤️ using Clean Architecture | API: <span id="apiStatus" class="status-indicator">●</span></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
